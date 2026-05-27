@@ -1,0 +1,113 @@
+:root {
+  --blue: #2f6df6;
+  --blue-dark: #1f57d6;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1b2330;
+  --muted: #6b7686;
+  --line: #e3e8f0;
+  --shadow: 0 2px 12px rgba(27, 35, 48, 0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--blue);
+  color: #fff;
+  padding: calc(env(safe-area-inset-top) + 14px) 16px 14px;
+  text-align: center;
+}
+.topbar h1 { margin: 0; font-size: 18px; font-weight: 700; }
+
+#app { padding: 16px; max-width: 560px; margin: 0 auto; padding-bottom: 48px; }
+.view { animation: fade .18s ease; }
+.hidden { display: none !important; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* --- 현재 위치 카드 --- */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.card .cardPhoto {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #dfe4ee; display: block;
+  cursor: zoom-in;
+}
+.card .cardBody { padding: 16px; }
+.spot { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.spotMeta { color: var(--muted); margin-top: 6px; font-size: 14px; }
+.spotNote { margin-top: 10px; font-size: 15px; }
+
+.empty {
+  background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 40px 20px; text-align: center; color: var(--muted); margin-bottom: 16px;
+}
+.empty .bigIcon { font-size: 44px; display: block; margin-bottom: 10px; }
+
+/* --- 버튼 --- */
+button { font-family: inherit; cursor: pointer; border: none; border-radius: 12px; font-weight: 700; }
+.primary { background: var(--blue); color: #fff; padding: 15px; font-size: 16px; }
+.primary:active { background: var(--blue-dark); }
+.primary.big { width: 100%; font-size: 17px; padding: 17px; }
+.ghost { background: transparent; color: var(--muted); padding: 15px 18px; border: 1px solid var(--line); }
+
+/* --- 기록 입력 --- */
+.recTitle, .histTitle { font-size: 16px; margin: 4px 0 14px; }
+.photoBox {
+  display: block; background: var(--card); border: 2px dashed #c7d0e0; border-radius: 16px;
+  min-height: 170px; margin-bottom: 18px; overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+#photoPlaceholder { text-align: center; color: var(--muted); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+#photoPlaceholder .camIcon { font-size: 38px; }
+#photoPlaceholder small { font-size: 12px; opacity: .8; }
+#photoPreview { width: 100%; display: block; }
+
+.field { margin-bottom: 16px; }
+.fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.row { display: flex; gap: 10px; }
+.text {
+  width: 100%; padding: 13px 14px; font-size: 16px; border: 1px solid var(--line);
+  border-radius: 12px; background: #fff; color: var(--text);
+}
+.text:focus { outline: none; border-color: var(--blue); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; color: var(--text); font-size: 15px; font-weight: 600;
+}
+.chip.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.actions { display: flex; gap: 10px; margin-top: 24px; }
+.actions .primary { flex: 1; }
+
+/* --- 최근 기록 --- */
+.history { list-style: none; padding: 0; margin: 0; }
+.histItem {
+  display: flex; align-items: center; gap: 12px; background: var(--card);
+  border-radius: 12px; padding: 10px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.histItem img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #dfe4ee; flex: 0 0 auto; }
+.histItem .hMain { flex: 1; min-width: 0; }
+.histItem .hSpot { font-weight: 700; }
+.histItem .hTime { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+/* --- 라이트박스 --- */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }

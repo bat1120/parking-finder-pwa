@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>내 차 어디</title>
+  <meta name="description" content="지하주차장에서 내 차를 어디 세웠는지 1초 만에 기록하고 찾기" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#2f6df6" />
+
+  <!-- iOS 홈화면 추가 대응 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="내 차 어디" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🅿️ 내 차 어디</h1>
+  </header>
+
+  <main id="app">
+    <!-- 홈: 현재 주차 위치 -->
+    <section id="home" class="view">
+      <div id="currentCard"><!-- JS가 채움 --></div>
+      <button id="btnNew" class="primary big">📍 지금 주차 위치 기록</button>
+
+      <section id="historyWrap" class="hidden">
+        <h2 class="histTitle">최근 기록</h2>
+        <ul id="historyList" class="history"></ul>
+      </section>
+    </section>
+
+    <!-- 기록 입력 -->
+    <section id="record" class="view hidden">
+      <h2 class="recTitle">주차 위치 기록</h2>
+
+      <label class="photoBox" id="photoBox">
+        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
+        <div id="photoPlaceholder">
+          <span class="camIcon">📷</span>
+          <span>기둥·표지판 사진 찍기</span>
+          <small>지하주차장 기둥 번호가 보이게 찍으면 좋아요</small>
+        </div>
+        <img id="photoPreview" class="hidden" alt="주차 사진" />
+      </label>
+
+      <div class="field">
+        <span class="fieldLabel">층</span>
+        <div id="floorRow" class="chips"><!-- JS가 채움 --></div>
+      </div>
+
+      <div class="field">
+        <span class="fieldLabel">구역 / 기둥 번호 (선택)</span>
+        <div class="row">
+          <input id="zoneInput" class="text" inputmode="text" placeholder="구역 예: A" />
+          <input id="pillarInput" class="text" inputmode="text" placeholder="기둥 예: 15" />
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="fieldLabel">메모 (선택)</span>
+        <input id="noteInput" class="text" placeholder="예: 엘리베이터 바로 앞" />
+      </div>
+
+      <div class="actions">
+        <button id="btnCancel" class="ghost">취소</button>
+        <button id="btnSave" class="primary">저장</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 사진 전체화면 보기 -->
+  <div id="lightbox" class="lightbox hidden"><img id="lightboxImg" alt="" /></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
